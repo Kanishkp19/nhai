@@ -1,5 +1,7 @@
 # Accuracy (seeded-error evaluation)
 
+> Recorded 13 Dec 2026 with the LLM stages on. Not re-run on 14 Dec (free quota spent). The deterministic re-run is in `accuracy.md` (FP=0, precision 1.00).
+
 Errors were injected into copies of the sample data (`python -m dpr.eval.run`). The seeded set is small and
 self-authored, so it is biased toward the checks implemented; treat it as a regression test, not a benchmark.
 
