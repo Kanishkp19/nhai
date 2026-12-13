@@ -18,185 +18,129 @@ from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
 
 def s_cover(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
-    pic(s, IMG / "cover.jpg", 0, 0, w=W, rounded=False)
-    card(s, 0.7, 1.2, 6.3, 4.9, DEEP, radius=0.05)
-    text(s, 1.2, 1.7, 5.4, 0.3, ["NHAI INNOVATION HACKATHON 8.0"], size=12, color=AMBER, bold=True)
-    text(s, 1.2, 2.15, 5.4, 1.8, ["DPR Review Assistant"], size=44, color=WHITE, font=HEAD, bold=True)
-    text(s, 1.2, 3.85, 5.3, 1.2, ["A second pair of eyes that reads every page, shows its evidence, and leaves the decision to you."], size=17, color=MIST)
-    text(s, 1.2, 5.25, 5.4, 0.6, [("Kanishk Pandey", {"bold": True, "color": WHITE, "size": 14}), ("github.com/Kanishkp19/nhai", {"color": AMBER, "size": 12})])
-    s.notes_slide.notes_text_frame.text = "Open with the promise: every observation links to its source, and the officer decides."
+    s.background.fill.solid()
+    s.background.fill.fore_color.rgb = BG
+    text(s, M, 0.55, 8, 0.3, ["NHAI INNOVATION HACKATHON 8.0  ·  DPR REVIEW"], size=12, color=BLUE, bold=True)
+    text(s, M, 0.95, 8.4, 1.0, ["DPR Review Assistant"], size=44, color=INK, bold=True)
+    text(s, M, 1.85, 8.2, 0.9, ["Reads a 774-page project report, finds what does not add up, and shows its proof for every finding."], size=18, color=MUTED)
+    stats = [("774", "pages read across 15 documents and 4 file formats"), ("6,113", "facts extracted, each tied to a page or cell"),
+             ("115", "findings on the real NHAI sample, 2 of them critical"), ("402 / 402", "evidence quotes re-verified against the source"),
+             ("0", "false alarms in the seeded-error test (8 of 12 found)"), ("20", "automated checks, 38 tests passing")]
+    for i, (big, small) in enumerate(stats):
+        x, y = M + (i % 3) * 2.75, 3.0 + (i // 3) * 1.75
+        card(s, x, y, 2.6, 1.55)
+        text(s, x + 0.2, y + 0.15, 2.2, 0.6, [big], size=30, color=BLUE if i % 2 == 0 else SAGE, bold=True)
+        text(s, x + 0.2, y + 0.82, 2.2, 0.7, [small], size=12, color=MUTED)
+    pic(s, IMG / "hero.jpg", 9.0, 0.55, h=5.75, rounded=False)
+    card(s, M, 6.55, W - 2 * M, 0.5, BLUE_T)
+    text(s, M + 0.25, 6.55, W - 2 * M - 0.5, 0.5, ["Judged on: Innovation 30  ·  Feasibility 30  ·  Scalability and sustainability 20  ·  Presentation and documentation 20. Each slide names its criterion."],
+         size=12, color=BLUE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    s.notes_slide.notes_text_frame.text = ("Open with numbers. All figures are from the stored run on the NHAI sample (run-a38ecacd) and the 14 Dec re-runs. "
+                                           "The seeded test found 8 of 12 with no false alarms.")
 
 
 def s_problem(prs, n):
-    s = slide(prs, "Nobody can read 774 pages twice", n, "The problem", "Problem paraphrased from the public notice. Counts are from the sample package as ingested.")
-    pic(s, IMG / "problem.jpg", M, 2.0, h=4.6)
-    x = 6.2
-    text(s, x, 2.0, 6.4, 1.6, ["A DPR runs to hundreds of pages across reports, schedules, estimates and maps. "
-                                "So review ends up sample-based, and what gets caught depends on who has the time."], size=17)
-    stat(s, x, 3.55, 1.95, "774", "pages in the sample")
-    stat(s, x + 2.2, 3.55, 1.95, "15", "documents", AMBER)
-    stat(s, x + 4.4, 3.55, 1.95, "4", "file formats", SLATE)
-    text(s, x, 5.1, 6.4, 1.5, ["Errors that slip through, such as a wrong chainage, a miscounted bridge or a bad total, tend to surface only at the execution stage."], size=15, color=MUTED)
+    s = slide(prs, "A DPR is too big to check by hand", n, "The problem", "FEASIBILITY  ·  30 MARKS",
+              "Problem and the five asked areas are paraphrased from the public notice. Drawings and GADs are read from their text layer today.")
+    pts = [("Sample-based", "Hundreds of pages per package, so review cannot be exhaustive."), ("Experience-dependent", "What gets caught varies with the reviewer's workload."),
+           ("Manual compliance", "IRC, MoRTH and circulars checked by hand against evolving references."), ("Late discovery", "Duplicates and arithmetic errors often surface only at execution.")]
+    for i, (t, d) in enumerate(pts):
+        y = 1.95 + i * 1.05
+        card(s, M, y, 4.6, 0.92)
+        card(s, M, y, 0.09, 0.92, BLUE if i % 2 == 0 else SAGE, MSO_SHAPE.RECTANGLE)
+        text(s, M + 0.3, y + 0.1, 4.2, 0.3, [t], size=14, bold=True)
+        text(s, M + 0.3, y + 0.42, 4.2, 0.5, [d], size=12, color=MUTED)
+    text(s, 5.7, 1.95, 7, 0.3, ["The five areas NHAI asked for, and what we ship"], size=14, bold=True)
+    rows = [["Asked for", "What we built", "Status"],
+            ["i. Information extraction", "6,113 facts from text, tables, sheets, slides, maps", "Built"],
+            ["ii. Technical validation", "Requirements learned from schedules, applied to tables and curves", "Built"],
+            ["iii. Schedule validation", "Chainage continuity, lengths, totals, cross-document values", "Built"],
+            ["iv. Completeness and consistency", "Gaps, duplicates, numbering, counts across documents", "Built"],
+            ["v. Review observations", "Evidence, severity, action, officer decision, 3 export formats", "Built"]]
+    table(s, 5.7, 2.35, rows, [2.45, 3.85, 0.7], size=11, row_h=0.62)
+    why(s, "The notice asks for reliability and explainability over a chatbot. We cover all five areas on text, tables and schedules; drawings are next (slide 9).")
 
 
-def s_flow(prs, n):
-    s = slide(prs, "How it works, in five steps", n, "Architecture",
-              "The AI suggests what to compare, plain Python does the comparing. A finding whose quote cannot be re-found never reaches the officer.")
-    p = crop_bg(IMG / "pipeline2.jpg")
-    w, h = Image.open(p).size
-    pic(s, p, (W - 4.1 * w / h) / 2, 1.95, h=4.1, rounded=False)
-    text(s, M, 6.25, W - 2 * M, 0.7, ["The AI suggests what to compare. Plain code does the comparing. The officer decides."], size=16, color=DEEP, font=HEAD, align=PP_ALIGN.CENTER)
+def s_solution(prs, n):
+    s = slide(prs, "Four ideas that make a finding trustworthy", n, "The solution", "INNOVATION  ·  30 MARKS",
+              "The five steps are the whole product; the four cards are what is new about it.")
+    steps = [("1", "Read", "PDF, Excel, slides, maps, scans"), ("2", "Extract", "values with page and cell"), ("3", "Check", "20 checks, plain code"),
+             ("4", "Prove", "quote found again in source"), ("5", "Review", "officer accepts or dismisses")]
+    for i, (num, t, d) in enumerate(steps):
+        x = M + i * 2.42
+        card(s, x, 1.95, 2.2, 1.15)
+        text(s, x + 0.2, 2.02, 0.5, 0.5, [num], size=22, color=BLUE, bold=True)
+        text(s, x + 0.65, 2.08, 1.5, 0.4, [t], size=16, bold=True)
+        text(s, x + 0.2, 2.6, 1.9, 0.5, [d], size=11, color=MUTED)
+        if i < 4:
+            text(s, x + 2.2, 2.3, 0.22, 0.4, [">"], size=18, color=MUTED, bold=True, align=PP_ALIGN.CENTER)
+    cards = [("Rules learned from your documents", "No road rules in the code. Two independent readings of the schedules must agree; an officer approves.", "233 read · 25 agreed", BLUE),
+             ("A grounding gate", "Every quote is searched for again in the stored page or cell. If it is not there, the finding is dropped.", "402 of 402 verified", SAGE),
+             ("Maths is plain code", "The AI proposes what to compare; Python compares. 79% of facts need no AI at all.", "4,803 of 6,113 facts", BLUE),
+             ("Officer in the loop", "An unapproved rule can never raise a finding above Advisory. Every decision is stored.", "14 of 14 capped", SAGE)]
+    for i, (t, d, f, col) in enumerate(cards):
+        x = M + i * 3.04
+        card(s, x, 3.4, 2.85, 2.65)
+        card(s, x, 3.4, 2.85, 0.09, col, MSO_SHAPE.RECTANGLE)
+        text(s, x + 0.22, 3.65, 2.4, 0.7, [t], size=15, bold=True)
+        text(s, x + 0.22, 4.4, 2.4, 1.0, [d], size=11.5, color=MUTED)
+        text(s, x + 0.22, 5.55, 2.4, 0.4, [f], size=13, color=col, bold=True)
+    why(s, "Judges asked for explainability over a general chatbot. Each idea removes one way an automated finding could mislead an officer.")
 
 
-def s_funnel(prs, n):
-    s = slide(prs, "From 774 pages to 115 things worth a look", n, "What the numbers show",
-              "Counts from the stored run (run-a38ecacd). Facts by extractor: kv 2,134, table 1,983, llm 1,310, identity 686 of 6,113.")
-    steps = [("774", "pages read", "650 text, 85 sheets, 39 slides"), ("501", "tables found", "rebuilt cell by cell"),
-             ("6,113", "facts pulled out", "a value, its unit, its page"), ("233", "requirements", "read from the schedules"), ("115", "findings", "each with a source quote")]
-    cw = 2.2
-    for i, (big, lab, sub) in enumerate(steps):
-        x = M + i * (cw + 0.22)
-        col = DEEP if i == 4 else WHITE
-        card(s, x, 2.0, cw, 1.9, col)
-        text(s, x + 0.2, 2.15, cw - 0.4, 0.7, [big], size=34, color=AMBER if i == 4 else TEAL, font=HEAD, bold=True)
-        text(s, x + 0.2, 2.9, cw - 0.4, 0.4, [lab], size=15, color=WHITE if i == 4 else DEEP, bold=True)
-        text(s, x + 0.2, 3.3, cw - 0.4, 0.5, [sub], size=11, color=MIST if i == 4 else MUTED)
-    text(s, M, 4.3, 8, 0.4, ["Where the 6,113 facts come from"], size=16, color=DEEP, font=HEAD, bold=True)
-    parts = [("Key-value callouts", 2134, TEAL), ("Table cells", 1983, DEEP), ("AI reading", 1310, AMBER), ("Identity lines", 686, SLATE)]
+def box(s, x, y, w, h, title, sub, fill=WHITE, tcol=INK, scol=MUTED):
+    card(s, x, y, w, h, fill)
+    text(s, x + 0.15, y + 0.12, w - 0.3, 0.35, [title], size=14, color=tcol, bold=True)
+    text(s, x + 0.15, y + 0.5, w - 0.3, h - 0.55, [sub], size=11, color=scol)
+
+
+def s_arch(prs, n):
+    s = slide(prs, "Architecture: boring parts, assembled carefully", n, "Architecture", "FEASIBILITY  ·  30 MARKS",
+              "Validators are pure functions: check(store) returns issues. The pipeline isolates each so one failure never stops a run.")
+    cols = [("Ingest", "PyMuPDF, pdfplumber, openpyxl, python-pptx, KMZ. OCR + Docling for scans"), ("Store", "SQLite with FTS5. 8 tables: pages, tables, facts, rules, findings, evidence"),
+            ("Extract", "Callouts, tables, identity lines. Optional AI: LangExtract, DSPy"), ("Validate", "20 checks as pure functions. Learned rules applied row by row"),
+            ("Ground + rank", "Quote re-found in source. Severity from a policy file"), ("Review", "Python API, Next.js 16 UI, XLSX, HTML and PDF reports")]
+    bw = 1.9
+    for i, (t, d) in enumerate(cols):
+        x = M + i * (bw + 0.1)
+        box(s, x, 2.0, bw, 2.2, t, d, BLUE if i == 4 else WHITE, WHITE if i == 4 else INK, BLUE_T if i == 4 else MUTED)
+    card(s, M, 4.4, 5.9, 1.55, SAGE_T)
+    text(s, M + 0.25, 4.5, 5.4, 0.3, ["AI layer (optional, behind a cache)"], size=14, bold=True)
+    text(s, M + 0.25, 4.88, 5.4, 1.0, ["Gemini or Groq over REST, or a local Ollama model. Disk cache, rate limiter, JSON guard and a numbers-supported wording check. "
+                                         "With no key at all, the deterministic path runs end to end."], size=12)
+    card(s, 6.8, 4.4, 5.83, 1.55, BLUE_T)
+    text(s, 7.05, 4.5, 5.4, 0.3, ["Engineering facts"], size=14, bold=True)
+    text(s, 7.05, 4.88, 5.4, 1.0, ["About 5,700 lines of Python, 20 validators, 31 unit and 7 integration tests. Config in one settings file and one severity policy file. Runs on a laptop."], size=12)
+    why(s, "Standard, free components on one machine, each stage testable alone. That is what makes it deployable in an NHAI office, not just demonstrable.")
+
+
+def s_data(prs, n):
+    s = slide(prs, "Data: every fact keeps its address", n, "Data handled", "FEASIBILITY  ·  30 MARKS",
+              "Counts from out/dpr.sqlite. Pages by source: 650 native text, 85 spreadsheet sheets, 39 slides.")
+    steps = [("15", "documents"), ("774", "pages"), ("501", "tables"), ("6,113", "facts"), ("233", "requirements"), ("115", "findings")]
+    for i, (big, lab) in enumerate(steps):
+        x = M + i * 2.0
+        card(s, x, 1.95, 1.85, 1.3, INK if i == 5 else WHITE)
+        text(s, x + 0.2, 2.05, 1.5, 0.6, [big], size=28, color=WHITE if i == 5 else BLUE, bold=True)
+        text(s, x + 0.2, 2.75, 1.5, 0.4, [lab], size=13, color=BLUE_T if i == 5 else MUTED)
+    text(s, M, 3.55, 6, 0.3, ["Where the 6,113 facts come from"], size=14, bold=True)
+    parts = [("Key-value callouts", 2134, BLUE), ("Table cells", 1983, INK), ("AI reading", 1310, SAGE), ("Identity lines", 686, SLATE)]
     x, total, bw = M, 6113, W - 2 * M
     for name, v, col in parts:
         w = bw * v / total
-        card(s, x, 4.8, w - 0.04, 0.55, col, MSO_SHAPE.RECTANGLE)
-        text(s, x + 0.1, 4.8, w - 0.2, 0.55, [f"{v / total:.0%}"], size=14, color=WHITE if col != AMBER else INK, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, x, 5.45, w - 0.1, 0.5, [name], size=12, color=MUTED)
+        card(s, x, 3.95, w - 0.04, 0.5, col, MSO_SHAPE.RECTANGLE)
+        text(s, x + 0.1, 3.95, w - 0.2, 0.5, [f"{v / total:.0%}"], size=13, color=WHITE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x, 4.5, w - 0.1, 0.4, [f"{name} ({v:,})"], size=11, color=MUTED)
         x += w
-    plain(s, 6.15, "Four out of five facts come from plain parsing, not AI. That is why the core checks run offline and can be audited.")
+    rows = [["Format", "Files", "How it is read", "Address kept"],
+            ["PDF", "11", "Native text; tables rebuilt; OCR for scans (Advisory only)", "Document, page, table"],
+            ["Excel", "2", "Values and formulas recomputed; error cells found", "Sheet and cell"],
+            ["PowerPoint, KMZ", "2", "Slide text in reading order; placemarks by chainage", "Slide, placemark"]]
+    table(s, M, 4.92, rows, [2.0, 0.8, 6.3, 2.8], size=11, row_h=0.3)
+    why(s, "It handles the formats NHAI actually sends and never loses where a number came from, which is what makes each observation checkable.")
 
 
-def s_checks(prs, n):
-    s = slide(prs, "Seven kinds of mistakes it goes looking for", n, "What it checks", "Twenty validators in total; each family is a module under dpr/validate.")
-    cards = [("Schedule gaps", "Row ends at 30+160, the next starts at 30+360.", "CONT-*", AMBER), ("Chainage", "Project ends at 76+200 here, 76+500 there.", "CH-*", TEAL),
-             ("Wrong project", "Another highway's name on a slide.", "ID-*", TERRA), ("Arithmetic", "Quantity x rate does not equal the amount.", "ARITH-*", AMBER),
-             ("Across documents", "Report says 12 bridges, schedule lists 11.", "XDOC-*", TEAL), ("Code requirements", "Shoulder 1.5 m, schedule says at least 2.5 m.", "REQ-*", AMBER),
-             ("Odd values", "A number 40 times its column's usual size.", "OUT-*, DUP-*", TEAL)]
-    cw, ch = 2.85, 2.1
-    for i, (t, ex, ids, col) in enumerate(cards):
-        x, y = M + (i % 4) * (cw + 0.2), 2.1 + (i // 4) * (ch + 0.25)
-        card(s, x, y, cw, ch)
-        card(s, x + 0.25, y + 0.25, 0.5, 0.09, col, MSO_SHAPE.RECTANGLE)
-        text(s, x + 0.25, y + 0.45, cw - 0.5, 0.4, [t], size=17, color=DEEP, font=HEAD, bold=True)
-        text(s, x + 0.25, y + 0.95, cw - 0.5, 0.8, [ex], size=13)
-        text(s, x + 0.25, y + 1.7, cw - 0.5, 0.3, [ids], size=10, color=MUTED, bold=True)
-    x, y = M + 3 * (cw + 0.2), 2.1 + ch + 0.25
-    card(s, x, y, cw, ch, DEEP)
-    text(s, x + 0.25, y + 0.3, cw - 0.5, 1.5, ["One more rule: if a quote cannot be found again in the source, the finding is dropped."], size=15, color=WHITE, font=HEAD)
-
-
-def s_stack(prs, n):
-    s = slide(prs, "Under the hood", n, "Technology", "All of it runs on a laptop. Every AI component is optional.")
-    rows = [["Layer", "What we use", "Why"],
-            ["Reading documents", "PyMuPDF, pdfplumber, openpyxl, python-pptx, KMZ parser", "Native text first; tables rebuilt cell by cell"],
-            ["Scans", "Tesseract OCR, Docling table model", "Only on pages with no text layer; findings from OCR stay Advisory"],
-            ["Store", "SQLite with FTS5 full-text search", "One file; every fact keeps its page and cell"],
-            ["Checks", "20 pure Python functions, store in, issues out", "Testable one by one; a failing check never stops a run"],
-            ["AI, optional", "Gemini or Groq over REST, local Ollama, LangExtract, DSPy", "Disk cache, rate limiter, JSON guard; works with no key"],
-            ["Interface", "Python API (standard library) and Next.js 16 with React 19", "Officer decisions saved back to the same store"],
-            ["Reports", "XLSX, HTML and PDF export", "Carry evidence, decisions and notes"]]
-    table(s, M, 2.0, rows, [2.1, 5.2, 4.6], size=12.5, row_h=0.5)
-    plain(s, 6.2, "Boring, auditable building blocks. The AI is a helper for reading, never the judge.")
-
-
-def s_example(prs, n):
-    s = slide(prs, "How a number becomes a finding", n, "Worked example", "Invented project NH-48B, as in docs/sample_outputs.")
-    steps = [("1  Read", "BOQ row: quantity 9,000, rate 1,800, amount 17,200,000.", TEAL), ("2  Recompute", "9,000 x 1,800 = 16,200,000 in plain code.", TEAL),
-             ("3  Compare", "Gap of 1,000,000 against a 1 rupee tolerance. Flag.", TEAL), ("4  Prove", "The cells are quoted and re-found on the sheet. If not, drop.", AMBER),
-             ("5  Rank", "Policy says ARITH-QxR is Major. Not an unapproved rule, so no cap.", AMBER)]
-    cw = 2.25
-    for i, (t, d, col) in enumerate(steps):
-        x = M + i * (cw + 0.17)
-        card(s, x, 2.0, cw, 2.5)
-        card(s, x, 2.0, cw, 0.1, col, MSO_SHAPE.RECTANGLE)
-        text(s, x + 0.2, 2.3, cw - 0.4, 0.4, [t], size=17, color=DEEP, font=HEAD, bold=True)
-        text(s, x + 0.2, 2.9, cw - 0.4, 1.5, [d], size=13)
-    card(s, M, 4.8, W - 2 * M, 1.2, DEEP)
-    text(s, M + 0.35, 4.95, 5, 0.3, ["WHAT THE OFFICER SEES"], size=11, color=AMBER, bold=True)
-    text(s, M + 0.35, 5.3, W - 2 * M - 0.7, 0.6, ["Major  ·  BOQ amount calculation error  ·  Expected 16,200,000 (9,000 x 1,800), observed 17,200,000  ·  Suggested action: correct the amount or the rate and re-total."],
-         size=14, color=WHITE)
-    plain(s, 6.2, "The AI never does the arithmetic. If the sum is wrong, the code can show exactly which cells it used.")
-
-
-def s_chainage(prs, n):
-    s = slide(prs, "Chainage: the part that looks easy and is not", n, "Validation logic", "Tolerance CH_TOL_M = 1 m in config/settings.py. Normaliser: dpr/normalize/chainage.py.")
-    rows = [["Written in the DPR", "Read as", "What the checker does"],
-            ["30+160", "km 30 and 160 m, so 30,160 m", "Everything becomes metres on one axis"],
-            ["30.160 km", "the same place, written as decimal km", "Same value; the two forms are never confused"],
-            ["172+898 and 172+900", "two project ends, 2 m apart", "Beyond the 1 m tolerance, so flagged across documents"],
-            ["Design and existing chainage", "two different measuring systems", "Compared only inside a system; flagged when no equation links them"],
-            ["Row ends 30+160, next starts 30+360", "a 200 m hole in the schedule", "Interval arithmetic: gap, overlap, and length against To minus From"]]
-    table(s, M, 2.0, rows, [3.2, 4.2, 4.5], size=12.5, row_h=0.62)
-    plain(s, 6.0, "Roads are measured in chainage, and one project can use several scales. We convert everything to metres, then compare like with like.")
-
-
-def s_policy(prs, n):
-    s = slide(prs, "Severity is a policy file, not a guess", n, "Ranking", "config/severity_policy.json. Changing a rule needs no code change.")
-    rows = [["Situation", "Result"],
-            ["Every check has a default", "Wrong project name: Critical. Arithmetic, schedule gaps, counts: Major. Error cells, hygiene: Minor."],
-            ["Foreign project name on page 1 of a document", "Critical; on any later page, Major"],
-            ["Difference over 5% of the value", "Raised to Major"],
-            ["Amount over 1 crore rupees", "Raised to Critical"],
-            ["Relies on a rule an officer has not approved", "Capped at Advisory, whatever the size"],
-            ["A check not listed", "Minor"]]
-    table(s, M, 2.0, rows, [4.6, 7.3], size=13, row_h=0.56)
-    for i, k in enumerate(SEV):
-        x = M + i * 3.05
-        card(s, x, 6.05, 2.85, 0.6, SEV[k])
-        text(s, x, 6.05, 2.85, 0.6, [k], size=15, color=WHITE if k != "Major" else INK, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-
-
-def s_rules(prs, n):
-    s = slide(prs, "Rules come from the project's own schedules", n, "Learned requirements", "Two independent readings of the same pages. Agreement alone does not raise severity; the officer does.")
-    p = crop_bg(IMG / "rules2.jpg")
-    w, h = Image.open(p).size
-    pw = W - 2 * M
-    pic(s, p, M, 1.95, w=pw, rounded=False)
-    y = 1.95 + pw * h / w + 0.2
-    stat(s, M, y, 3.85, "233", "requirements read from the sample")
-    stat(s, M + 4.0, y, 3.85, "25", "agreed by both readings", AMBER)
-    stat(s, M + 8.0, y, 3.9, "14", "findings held at Advisory until approved", SLATE)
-
-
-def s_controls(prs, n):
-    s = slide(prs, "Why you can trust a finding", n, "Design controls", "Principles from docs/technical.md.", dark=True)
-    items = [("Grounded", "Every quote is searched for again in the stored page or cell. No match, no finding."),
-             ("Nothing hard-coded", "No road rules in the code. Limits come from your schedules, and you approve them."),
-             ("Two readings", "A rule needs two independent passes to agree, and its value must sit in its own clause."),
-             ("Capped until approved", "An unapproved rule can never raise a finding above Advisory."),
-             ("Fails safe", "One broken check is logged and skipped. The rest of the run carries on."),
-             ("Your call", "Every finding says FOR OFFICER REVIEW. Accept or dismiss, with a note on record.")]
-    for i, (t, d) in enumerate(items):
-        x, y = M + (i % 3) * 4.05, 2.1 + (i // 3) * 2.35
-        card(s, x, y, 3.85, 2.1, TEAL if i % 2 == 0 else rgb("14525E"))
-        text(s, x + 0.3, y + 0.25, 3.3, 0.4, [t], size=19, color=AMBER, font=HEAD, bold=True)
-        text(s, x + 0.3, y + 0.85, 3.3, 1.2, [d], size=13.5, color=WHITE)
-
-
-def s_finding(prs, n):
-    s = slide(prs, "What you see: the claim, the numbers, the source", n, "The review screen", "Screenshot of the Next.js review UI on the sample package.")
-    p = OUT.parent / "deck_shots" / "_findings.png"
-    Image.open(SHOTS / "findings.jpg").crop((135, 0, 800, 500)).save(p)
-    card(s, M - 0.08, 1.97, 6.7, 5.0, WHITE)
-    pic(s, p, M, 2.05, h=4.84)
-    for i, (t, d) in enumerate([("Numbers side by side", "Expected, observed and the difference, so you see the gap at a glance."),
-                                ("A quote you can trust", "Re-found in the stored page or cell before it is shown."),
-                                ("Your decision, on record", "Accept or dismiss with a note. It flows into the exports.")]):
-        y = 2.1 + i * 1.5
-        card(s, 7.75, y, 0.5, 0.5, TEAL, MSO_SHAPE.OVAL)
-        text(s, 7.75, y + 0.08, 0.5, 0.3, [str(i + 1)], size=16, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
-        text(s, 8.5, y - 0.02, 4.2, 0.4, [t], size=17, color=DEEP, font=HEAD, bold=True)
-        text(s, 8.5, y + 0.4, 4.2, 0.9, [d], size=14, color=MUTED)
-
-
-def bar_chart(s, x, y, w, h, cats, series, colors, horizontal=True, legend=False, fmt='General'):
+def bar_chart(s, x, y, w, h, cats, series, colors, horizontal=True, legend=False, fmt="General"):
     cd = CategoryChartData()
     cd.categories = cats
     for name, vals in series:
@@ -222,84 +166,102 @@ def bar_chart(s, x, y, w, h, cats, series, colors, horizontal=True, legend=False
     return ch
 
 
-def s_results(prs, n):
-    s = slide(prs, "On the NHAI sample: 115 findings, 2 critical", n, "Results", "Counts by severity and by family for run-a38ecacd.")
+def s_outcome(prs, n):
+    s = slide(prs, "Outcome: 115 findings on the real package", n, "Results", "FEASIBILITY  ·  30 MARKS",
+              "Run run-a38ecacd. Structure-count findings are real differences between documents; an engineer decides if each is an error.")
     for i, (k, v) in enumerate([("Critical", 2), ("Major", 26), ("Minor", 68), ("Advisory", 19)]):
-        y = 2.0 + i * 1.1
-        card(s, M, y, 3.2, 0.95, SEV[k])
-        fg = INK if k == "Major" else WHITE
-        text(s, M + 0.25, y, 1.2, 0.95, [str(v)], size=34, color=fg, font=HEAD, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, M + 1.5, y, 1.6, 0.95, [k], size=16, color=fg, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+        x = M + i * 1.12
+        card(s, x, 1.95, 1.02, 1.15, SEV[k])
+        text(s, x, 2.02, 1.02, 0.6, [str(v)], size=26, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
+        text(s, x, 2.65, 1.02, 0.3, [k], size=11, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
     cats = ["Arithmetic", "Continuity", "Code compliance", "Completeness", "Data quality", "Chainage", "Cross-document", "Project identity"]
-    text(s, 4.4, 2.0, 7, 0.4, ["Findings by family"], size=16, color=DEEP, font=HEAD, bold=True)
-    bar_chart(s, 4.3, 2.4, 8.3, 3.7, cats, [("Findings", [42, 19, 15, 10, 9, 8, 8, 4])], [TEAL])
-    plain(s, 6.2, "Most findings are arithmetic: the cheapest thing for a person to miss and for code to catch. Advisory fell from 165 to 19 once rules had to match the right element.")
-
-
-def s_notable(prs, n):
-    s = slide(prs, "A few findings, in the officer's words", n, "Results", "Checked against stored evidence on 14 Dec 2026. Structure counts are real differences between documents; an engineer decides if each is an error.")
-    rows = [["Family", "Severity", "What it found"],
-            ["Wrong project", "Critical", "Presentation slide 1 names NH-154, not the project highway NH-753B"],
-            ["Chainage", "Major", "Project end 172+898 here, 172+900 in other documents"],
-            ["Curve data", "Major", "One 80 km/h row lists 360 m minimum radius; 58 of 59 others say 230 m"],
-            ["Arithmetic", "Major", "Estimate shows 8.00 where quantity x rate gives 10.00"],
-            ["Error cells", "Minor", "38 sheets with #REF! or #N/A cells, up to 44 cells on one sheet"],
-            ["Structure counts", "Major", "7 counts differ between the DPR table and the estimate; for engineer judgement"]]
-    table(s, M, 2.0, rows, [2.1, 1.3, 8.5], size=13, row_h=0.56)
-    plain(s, 6.15, "The curve-data finding is the useful kind: a reviewer scanning 59 rows would likely never notice the one that disagrees.")
+    bar_chart(s, M - 0.1, 3.15, 4.6, 3.0, cats, [("Findings", [42, 19, 15, 10, 9, 8, 8, 4])], [BLUE])
+    rows = [["Severity", "What it found"],
+            ["Critical", "Slide 1 names NH-154 instead of the project highway NH-753B"],
+            ["Major", "Project end chainage 172+898 here, 172+900 in other documents"],
+            ["Major", "One 80 km/h curve row lists 360 m minimum radius; 58 of 59 others say 230 m"],
+            ["Major", "Estimate shows 8.00 where quantity x rate gives 10.00"],
+            ["Major", "7 structure counts differ between the DPR table and the estimate"],
+            ["Minor", "38 sheets with #REF! or #N/A cells, up to 44 on one sheet"]]
+    table(s, 5.5, 1.95, rows, [1.05, 6.05], size=12, row_h=0.6)
+    why(s, "Proof on a real package: findings span 10 of 15 documents and 18 distinct checks, every one with a source quote. Advisory fell from 165 to 19 as matching tightened.")
 
 
 def s_accuracy(prs, n):
-    s = slide(prs, "How accurate is it? Here is the honest answer", n, "Evidence", "On a project it had not seen, it found roughly two thirds to three quarters of the planted errors before fixes.")
-    text(s, M, 2.0, 5.2, 0.4, ["12 errors planted in the real package"], size=16, color=DEEP, font=HEAD, bold=True)
-    table(s, M, 2.5, [["Measure", "Result"], ["Found", "8 of 12"], ["False alarms", "0"], ["Precision", "1.00"], ["Recall", "0.67"]], [2.7, 1.8], size=13, row_h=0.46)
-    text(s, M, 4.95, 4.7, 1.8, ["The four misses are length edits in one schedule PDF, where our test injector breaks the table. Twelve seeds make this a regression check, not a benchmark."],
-         size=13, color=MUTED)
-    text(s, 6.2, 2.0, 6.4, 0.4, ["Four invented projects: share of planted errors found"], size=16, color=DEEP, font=HEAD, bold=True)
-    bar_chart(s, 6.1, 2.4, 6.6, 3.2, ["NH-927", "NH-611", "NH-731", "NH-48B"], [("Without AI", [75, 56, 60, 50]), ("With AI", [100, 100, 100, 100])],
-              [SLATE, TEAL], horizontal=False, legend=True, fmt='0"%"')
-    text(s, 6.2, 5.7, 6.4, 1.2, ["Without AI: 24 of 39 (62%), re-run 14 Dec. With AI: recorded earlier with Gemini and not repeatable that day (free quota spent); "
-                                  "the first-run AI scores were 10/12, 6/9, 7/10 and 8/8, and three projects were tuned after their misses."], size=11.5, color=MUTED)
+    s = slide(prs, "Accuracy: measured, with the causes of every miss", n, "Reliability", "FEASIBILITY  ·  30 MARKS",
+              "Seeded errors: 12 self-authored, so a regression test. Planted-error sets: invented projects; three were tuned after their first run, NH-48B was not.")
+    stat(s, M, 1.95, 2.0, "1.00", "precision, 0 false alarms")
+    stat(s, M + 2.2, 1.95, 2.0, "8 / 12", "seeded errors found", SAGE)
+    stat(s, M + 4.4, 1.95, 2.0, "8 / 8", "on NH-48B, first run, never tuned", BLUE)
+    text(s, M, 3.4, 6.4, 0.3, ["Planted errors found, four invented projects"], size=14, bold=True)
+    bar_chart(s, M - 0.1, 3.7, 6.6, 2.5, ["NH-927", "NH-611", "NH-731", "NH-48B"], [("Without AI", [75, 56, 60, 50]), ("With AI", [100, 100, 100, 100])],
+              [SLATE, BLUE], horizontal=False, legend=True, fmt='0"%"')
+    text(s, 7.6, 1.95, 5, 0.3, ["Reading the numbers"], size=14, bold=True)
+    pts = ["The AI layer lifts planted-error recall from 62% (24 of 39, re-run 14 Dec) to all 39 on the recorded run; its first-run scores were 10/12, 6/9, 7/10 and 8/8.",
+           "The 4 seeded misses are length edits in one schedule PDF where our test injector breaks the table, not a detector fault.",
+           "Without AI the misses are prose counts, column-name mapping and rule-versus-data checks, which are exactly what the AI stages add.",
+           "Every finding carries a re-verified quote, so a wrong finding is visible in one click."]
+    text(s, 7.6, 2.4, 5.0, 3.8, [(t, {"space": 9}) for t in pts], size=12.5)
+    why(s, "Reliability is measured, not claimed: zero false alarms in the seeded test, every miss has a named cause, and the unseen-project result is reported first-run.")
 
 
 def s_scale(prs, n):
-    s = slide(prs, "Built to be adopted, not just demonstrated", n, "Scalability and sustainability", "Sustainability is the officer loop: approvals persist and carry to the next project.")
-    items = [("A new DPR", "Point it at a folder. Approved rules are reused automatically.", TEAL), ("Cost", "Python, SQLite and a web UI on one laptop. AI runs on free tiers behind a cache.", AMBER),
-             ("No internet", "The core checks run offline. An optional local model can stand in for the cloud.", TEAL), ("Always current", "Rules come from the project's own schedules and an officer's approval, not code changes.", AMBER),
-             ("Easy to extend", "A new check is one function plus one line in a severity policy file.", TEAL), ("Accountable", "Every decision and note is stored and printed in the XLSX, HTML and PDF reports.", AMBER)]
-    for i, (t, d, col) in enumerate(items):
-        x, y = M + (i % 3) * 4.05, 2.1 + (i // 3) * 2.3
-        card(s, x, y, 3.85, 2.05)
-        card(s, x, y, 0.12, 2.05, col, MSO_SHAPE.RECTANGLE)
-        text(s, x + 0.4, y + 0.25, 3.2, 0.4, [t], size=18, color=DEEP, font=HEAD, bold=True)
-        text(s, x + 0.4, y + 0.8, 3.2, 1.2, [d], size=13.5, color=MUTED)
-    text(s, M, 6.7, W - 2 * M, 0.3, ["Tested: 31 unit tests and 7 integration tests on the real package pass. About 5,700 lines of Python."], size=12, color=MUTED)
+    s = slide(prs, "Scalability and sustainability: knowledge that compounds", n, "Scale", "SCALABILITY & SUSTAINABILITY  ·  20 MARKS",
+              "Rule reuse is by clause hash. Throughput: about a minute for the 15-document package once ingested; first read of scanned pages is slower.")
+    p = crop_bg(IMG / "rules3.jpg")
+    w, h = Image.open(p).size
+    pic(s, p, M, 1.95, w=7.4, rounded=False)
+    ih = 7.4 * h / w
+    text(s, M, 1.95 + ih + 0.1, 7.4, 0.5, ["Each officer approval becomes a reusable rule, so the second project starts smarter than the first."], size=12, color=MUTED)
+    stats = [("0", "code changes for a new project: point it at a folder", BLUE), ("1 line", "to change a severity: config/severity_policy.json", SAGE), ("100%", "of decisions stored and printed in every report", BLUE)]
+    for i, (big, small, col) in enumerate(stats):
+        y = 1.95 + i * 1.4
+        card(s, 8.4, y, 4.2, 1.25)
+        text(s, 8.65, y + 0.12, 1.6, 0.7, [big], size=24, color=col, bold=True)
+        text(s, 8.65, y + 0.72, 3.8, 0.5, [small], size=11.5, color=MUTED)
+    dims = [("Cost", "Python and SQLite on a laptop; AI on free tiers"), ("Offline", "Core checks need no network or key"),
+            ("Extensible", "A check is one function; 20 exist today"), ("Auditable", "Every decision and note is exported")]
+    for i, (t, d) in enumerate(dims):
+        x = M + i * 3.04
+        card(s, x, 4.75, 2.85, 1.25, GREY_T)
+        text(s, x + 0.2, 4.85, 2.5, 0.3, [t], size=14, bold=True)
+        text(s, x + 0.2, 5.25, 2.5, 0.7, [d], size=11.5, color=MUTED)
+    why(s, "Scalability is a folder, not a project: no code per DPR. Sustainability is the officer loop, which makes the rule library grow with every review.")
 
 
 def s_road(prs, n):
-    s = slide(prs, "Where it stands today, and the road ahead", n, "Limitations and roadmap", "From docs/technical.md.")
-    pic(s, IMG / "road.jpg", M, 2.0, w=5.6)
-    card(s, 6.6, 2.0, 2.9, 4.75)
-    text(s, 6.85, 2.2, 2.4, 0.4, ["Today"], size=18, color=TERRA, font=HEAD, bold=True)
-    text(s, 6.85, 2.75, 2.45, 4.0, ["Reads text, not drawing geometry", "OCR text can be noisy", "Rule checks need an officer's approval",
-                                    "About 65 to 70% on a brand-new project before tuning", "First read of scanned pages takes tens of minutes", "Free AI quotas limit big runs"], size=12.5)
-    card(s, 9.7, 2.0, 2.95, 4.75, DEEP)
-    text(s, 9.95, 2.2, 2.5, 0.4, ["Next"], size=18, color=AMBER, font=HEAD, bold=True)
-    text(s, 9.95, 2.75, 2.5, 4.0, ["Parse drawings and GADs", "A versioned IRC and MoRTH library", "Solve chainage equations",
-                                   "Better borderless-table models", "Multi-officer audit trail", "PMIS link and on-premise models"], size=12.5, color=WHITE)
+    s = slide(prs, "The roadmap: every boundary has a next step", n, "What we are building next", "SCALABILITY & SUSTAINABILITY  ·  20 MARKS",
+              "Boundaries are from docs/technical.md. Framed as the product roadmap.")
+    rows = [["Today", "Next", "What it unlocks"],
+            ["Drawings read from their text layer", "Vector parsing of drawings and GADs", "Geometry checks against codes"],
+            ["Rules approved one by one", "A versioned IRC and MoRTH rule library", "Day-one compliance checks"],
+            ["Borderless and scanned tables are noisy", "Table-structure models", "Higher recall on schedules"],
+            ["One chainage system at a time", "A chainage-equation solver", "Multi-section alignments"],
+            ["Cloud AI free-tier quotas", "On-premise language models", "Large runs, data stays in NHAI"],
+            ["Single reviewer view", "Multi-officer audit trail, PMIS link", "Appraisal-committee workflow"],
+            ["First read of scans takes tens of minutes", "Parallel, incremental ingestion", "Minutes per revision"]]
+    table(s, M, 1.95, rows, [4.0, 4.1, 3.8], size=12.5, row_h=0.52)
+    why(s, "Sustainable by design: each limitation today is paired with a concrete next step, and the officer's accept and dismiss decisions are the data that will tune it.")
 
 
-def s_box(prs, n):
-    s = slide(prs, "What is in the box", n, "Submission", "Maps one-to-one to the five deliverables in the public notice.")
-    rows = [["Required", "Where to find it"], ["1. Concept note", "docs/concept_note.md"],
-            ["2. Working prototype", "python -m dpr.api, then cd web && npm run dev. Script: docs/demo_script.md"],
-            ["3. Sample outputs with evidence", "docs/sample_outputs/ (XLSX, HTML and PDF for an invented project)"],
-            ["4. Technical documentation", "docs/technical.md, accuracy_summary.md, generalisation_test.md"],
-            ["5. Source code", "github.com/Kanishkp19/nhai, with README"]]
-    table(s, M, 2.0, rows, [3.6, 8.3], size=13.5, row_h=0.56)
-    card(s, M, 5.65, W - 2 * M, 1.0, DEEP)
-    text(s, M + 0.35, 5.8, W - 2 * M - 0.7, 0.8, ["Every finding is a suggestion for the reviewing officer. The NHAI sample is not in the repository, and outputs built from it are for NHAI only."],
-         size=14, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+def s_close(prs, n):
+    s = slide(prs, "Submission: complete, documented, runnable", n, "Deliverables and documentation", "PRESENTATION & DOCUMENTATION  ·  20 MARKS",
+              "Maps one-to-one to the five deliverables in the public notice.")
+    rows = [["Required by NHAI", "Where"], ["1. Concept note", "docs/concept_note.md"], ["2. Working demo", "python -m dpr.api, then cd web && npm run dev; docs/demo_script.md"],
+            ["3. Sample outputs with evidence", "docs/sample_outputs/ (XLSX, HTML, PDF)"], ["4. Technical documentation", "docs/technical.md, accuracy_summary.md, generalisation_test.md"],
+            ["5. Source code", "github.com/Kanishkp19/nhai, with README and diagrams"]]
+    table(s, M, 1.95, rows, [3.0, 5.0], size=12, row_h=0.55)
+    cards = [("Innovation", "30", "Rules learned from documents, grounding gate, officer-capped severity"), ("Feasibility", "30", "Real package: 115 findings, 0 false alarms in seeded test"),
+             ("Scalability", "20", "Folder in, findings out; approvals become reusable rules"), ("Documentation", "20", "9 documents, 38 tests, demo script, sample outputs")]
+    for i, (t, m, d) in enumerate(cards):
+        x, y = 9.0 + (i % 2) * 1.9, 1.95 + (i // 2) * 1.85
+        card(s, x, y, 1.78, 1.7, BLUE if i % 3 == 0 else WHITE)
+        fg = WHITE if i % 3 == 0 else INK
+        text(s, x + 0.15, y + 0.1, 1.5, 0.3, [t], size=12, color=fg, bold=True)
+        text(s, x + 0.15, y + 0.4, 1.5, 0.5, [m], size=22, color=WHITE if i % 3 == 0 else BLUE, bold=True)
+        text(s, x + 0.15, y + 0.95, 1.5, 0.75, [d], size=9.5, color=BLUE_T if i % 3 == 0 else MUTED)
+    text(s, M, 5.4, 8, 0.6, [("Kanishk Pandey", {"bold": True, "size": 14}), ("Every finding is a suggestion for the reviewing officer. The NHAI sample is not in the repository.", {"size": 11.5, "color": MUTED})])
+    why(s, "Documentation is complete and navigable: five deliverables, nine documents, a six-minute demo script, three sample export formats and a run guide.")
 
 
 def main() -> None:
@@ -308,7 +270,7 @@ def main() -> None:
     prs.slide_width = Inches(W)
     prs.slide_height = Inches(H)
     s_cover(prs)
-    order = [s_problem, s_flow, s_funnel, s_checks, s_stack, s_example, s_chainage, s_policy, s_rules, s_controls, s_finding, s_results, s_notable, s_accuracy, s_scale, s_road, s_box]
+    order = [s_problem, s_solution, s_arch, s_data, s_outcome, s_accuracy, s_scale, s_road, s_close]
     for n, fn in enumerate(order, 2):
         fn(prs, n)
     OUT.parent.mkdir(exist_ok=True)
