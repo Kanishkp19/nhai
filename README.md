@@ -89,16 +89,21 @@ All numbers below are reproducible with the commands in [Evaluation](#evaluation
 | Latest full run | 2 | 26 | 68 | 19 |
 
 Advisory dropped from 165 to 19 when generic rules were forced to match the right element (a rule about "service road width" no longer fires on a median row).
-Seeded-error regression test (12 injected errors): precision 0.89, recall 0.67. The four misses are length edits that the injector places badly, not detector failures.
+Seeded-error regression test (12 injected errors, deterministic path, re-run 14 Dec 2026): precision 1.00 (0 false positives), recall 0.67 (8 of 12).
+The four misses are length edits that the injector places badly, not detector failures.
 
 ### Generalisation: four invented projects with planted errors
 
-| Project | First-run score | Latest score | Note |
-|---|---|---|---|
-| NH-927 | 10/12 | 12/12 | the tool was tuned on this one |
-| NH-611 | 6/9 | 9/9 | misses fixed after the first run |
-| NH-731 | 7/10 | 10/10 | misses fixed after the first run |
-| NH-48B | **8/8** | 8/8 | written after the fixes, never tuned on |
+| Project | First-run score (AI on) | Latest score (AI on) | Deterministic only, re-run 14 Dec | Note |
+|---|---|---|---|---|
+| NH-927 | 10/12 | 12/12 | 9/12 | the tool was tuned on this one |
+| NH-611 | 6/9 | 9/9 | 5/9 | misses fixed after the first run |
+| NH-731 | 7/10 | 10/10 | 6/10 | misses fixed after the first run |
+| NH-48B | **8/8** | 8/8 | 4/8 | written after the fixes, never tuned on |
+
+The "AI on" columns were recorded in earlier runs with Gemini; they could not be reproduced on 14 Dec because the free-tier quota was exhausted
+(HTTP 429). The deterministic column was re-run from scratch that day: 24 of 39 planted errors (62%). The AI stages add the prose counts,
+column-name mapping and curve-versus-rule checks, which are exactly the misses in the deterministic column.
 
 **Read this honestly:** on a project it had never seen, the tool found roughly two thirds to three quarters of the planted errors
 before fixes, and each new project exposed a few wording-dependent misses. Full detail, including what was fixed and what was not, is in
@@ -115,7 +120,7 @@ brew install tesseract                     # optional: OCR for scanned pages
 ```
 
 ```bash
-.venv/bin/python -m dpr.pipeline --data data --no-llm      # deterministic run, about 1 minute
+.venv/bin/python -m dpr.pipeline --data data --no-llm      # deterministic run: about 1 minute on documents already ingested; the first ingest of the NHAI sample takes tens of minutes (OCR and table model on scanned pages)
 .venv/bin/python -m dpr.pipeline --data data               # adds AI facts, rule learning (needs keys)
 .venv/bin/python -m dpr.api                                # JSON API on 127.0.0.1:8787
 (cd web && npm install && npm run dev)                     # UI on http://localhost:3000
