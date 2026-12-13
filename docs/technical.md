@@ -4,7 +4,7 @@
 ingest (PDF/XLSX/PPTX/KMZ -> pages, tables, facts in SQLite + FTS5) -> deterministic extraction (range tables, key=value callouts, identity,
 label/value tables) -> optional LLM facts + entity resolution + requirement learning -> validators (pure functions `check_x(store) -> [RawIssue]`)
 -> grounding gate -> severity policy -> wording (template, or LLM with a numbers-supported guard) -> findings -> Next.js UI / XLSX / HTML / PDF.
-Code: `dpr/`, UI: `app/`, constants: `config/settings.py`, severity: `config/severity_policy.json`.
+Code: `dpr/`, API: `dpr/api.py`, UI: `web/` (Next.js), constants: `config/settings.py`, severity: `config/severity_policy.json`.
 
 ## Principles and controls
 1. No hard-coded road rules: code holds only generic logic (interval arithmetic, sums, qty x rate, robust z, comparison).
