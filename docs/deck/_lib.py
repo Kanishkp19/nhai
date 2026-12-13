@@ -18,7 +18,7 @@ BLUE, SAGE, WHITE = rgb("2563EB"), rgb("6B8F71"), rgb("FFFFFF")
 BLUE_T, SAGE_T, GREY_T = rgb("EAF0FE"), rgb("EBF1EC"), rgb("F3F4F6")
 RED, AMBER, SLATE = rgb("B91C1C"), rgb("B45309"), rgb("6B7280")
 CREAM = (0xF9, 0xFA, 0xFB)
-HEAD, BODY, W, H, M = "Calibri", "Calibri", 13.333, 7.5, 0.7
+HEAD, BODY, W, H, M = "Georgia", "Calibri", 13.333, 7.5, 0.7
 SEV = {"Critical": RED, "Major": AMBER, "Minor": SAGE, "Advisory": SLATE}
 
 
@@ -72,15 +72,45 @@ def crop_bg(path: Path) -> Path:
     return out
 
 
-def slide(prs, title, n, kicker, criterion, note=""):
-    """Content slide: kicker, title, criterion chip (top right), footer."""
+def blob(s, x, y, d, fill):
+    c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(d), Inches(d))
+    c.fill.solid()
+    c.fill.fore_color.rgb = fill
+    c.line.fill.background()
+    c.shadow.inherit = False
+    return c
+
+
+def pill(s, x, y, w, h, label, fill=BLUE_T, color=BLUE, size=11, bold=True):
+    card(s, x, y, w, h, fill, radius=0.5)
+    text(s, x, y, w, h, [label], size=size, color=color, bold=bold, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+
+
+def badge(s, x, y, d, label, fill=BLUE, color=WHITE, size=16):
+    blob(s, x, y, d, fill)
+    text(s, x, y, d, d, [label], size=size, color=color, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+
+
+def sticky(s, x, y, w, h, label, msg, rot=-1.5, fill=SAGE_T, accent=SAGE):
+    """A slightly tilted note: the human voice on each slide."""
+    n = card(s, x, y, w, h, fill, radius=0.04)
+    n.rotation = rot
+    t1 = text(s, x + 0.25, y + 0.14, w - 0.5, 0.3, [label.upper()], size=10.5, color=accent, bold=True)
+    t2 = text(s, x + 0.25, y + 0.42, w - 0.5, h - 0.5, [msg], size=13, color=INK, font=HEAD)
+    t1.rotation = t2.rotation = rot
+    return n
+
+
+def slide(prs, title, n, kicker, criterion, note="", bg=BG, tint=BLUE_T):
+    """Content slide: soft corner blobs, pill kicker, serif title, criterion pill, footer."""
     s = prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid()
-    s.background.fill.fore_color.rgb = BG
-    text(s, M, 0.5, 8, 0.3, [kicker.upper()], size=11, color=BLUE, bold=True)
-    text(s, M, 0.8, W - 2 * M - 3.2, 0.9, [title], size=28, color=INK, font=HEAD, bold=True)
-    card(s, W - M - 3.0, 0.5, 3.0, 0.42, BLUE_T, radius=0.5)
-    text(s, W - M - 3.0, 0.5, 3.0, 0.42, [criterion], size=11, color=BLUE, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    s.background.fill.fore_color.rgb = bg
+    blob(s, W - 2.2, -1.4, 3.4, tint)
+    blob(s, -1.0, H - 1.3, 2.2, tint)
+    pill(s, M, 0.5, max(1.2, 0.11 * len(kicker) + 0.5), 0.34, kicker.upper(), BLUE, WHITE, 10)
+    text(s, M, 0.98, W - 2 * M - 1.0, 0.9, [title], size=30, color=INK, font=HEAD, bold=True)
+    pill(s, W - M - 3.3, 0.5, 3.3, 0.34, criterion, WHITE, BLUE, 10)
     text(s, M, H - 0.42, 8, 0.25, ["DPR Review Assistant  ·  NHAI Hackathon 8.0"], size=10, color=MUTED)
     text(s, W - M - 1, H - 0.42, 1, 0.25, [str(n)], size=10, color=MUTED, align=PP_ALIGN.RIGHT)
     s.notes_slide.notes_text_frame.text = note
@@ -118,9 +148,6 @@ def stat(s, x, y, w, big, small, color=BLUE, h=1.25):
     text(s, x + 0.25, y + 0.8, w - 0.5, 0.4, [small], size=12, color=MUTED)
 
 
-def why(s, msg, y=6.22):
-    """'Why this scores' strip: ties the slide to a judging criterion."""
-    card(s, M, y, W - 2 * M, 0.78, BLUE_T)
-    card(s, M, y, 0.09, 0.78, BLUE, MSO_SHAPE.RECTANGLE)
-    text(s, M + 0.3, y, 1.7, 0.78, ["Why this scores"], size=13, color=BLUE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, M + 2.0, y, W - 2 * M - 2.25, 0.78, [msg], size=13, anchor=MSO_ANCHOR.MIDDLE)
+def why(s, msg, y=6.0, x=None, w=None):
+    """Sticky note tying the slide to its judging criterion."""
+    sticky(s, x if x is not None else M, y, w or W - 2 * M, 0.95, "For the judges", msg, rot=-0.6)
