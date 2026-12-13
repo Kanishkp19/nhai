@@ -12,7 +12,7 @@ each with severity, suggested action and 1+ verbatim evidence quotes linked to d
 
 **Sample result.** On the NHAI sample package the tool detects: two chainage systems used without an equation, a foreign project title on a presentation slide (Critical), project end-chainage and length figures that disagree across documents, an implausible service-road width in a schedule table, `#REF!/#N/A` cells in the estimate, and a clean TCS schedule (a true negative). Details of the confidential package are not published here.
 
-**Feasibility and scalability.** Free stack (Python, SQLite, Streamlit; Gemini/Groq free tiers with cache), runs on a laptop, deterministic mode needs no network.
+**Feasibility and scalability.** Free stack (Python, SQLite, Next.js; Gemini/Groq free tiers with cache), runs on a laptop, deterministic mode needs no network.
 Any DPR layout works without code changes; the rule library grows with approvals; SQLite can move to Postgres.
 
 **Limitations / roadmap.** See `docs/technical.md`.

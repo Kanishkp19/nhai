@@ -3,7 +3,7 @@
 ## Architecture
 ingest (PDF/XLSX/PPTX/KMZ -> pages, tables, facts in SQLite + FTS5) -> deterministic extraction (range tables, key=value callouts, identity,
 label/value tables) -> optional LLM facts + entity resolution + requirement learning -> validators (pure functions `check_x(store) -> [RawIssue]`)
--> grounding gate -> severity policy -> wording (template, or LLM with a numbers-supported guard) -> findings -> Streamlit / XLSX / HTML / PDF.
+-> grounding gate -> severity policy -> wording (template, or LLM with a numbers-supported guard) -> findings -> Next.js UI / XLSX / HTML / PDF.
 Code: `dpr/`, UI: `app/`, constants: `config/settings.py`, severity: `config/severity_policy.json`.
 
 ## Principles and controls

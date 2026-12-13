@@ -27,7 +27,7 @@ flowchart LR
     F -- no --> X["Dropped and logged"]
     F -- yes --> G["Severity policy<br/>Critical · Major · Minor · Advisory"]
     G --> H["Findings<br/>FOR OFFICER REVIEW"]
-    H --> I["Streamlit UI<br/>XLSX · HTML · PDF export"]
+    H --> I["Next.js UI<br/>XLSX · HTML · PDF export"]
 ```
 
 ### Learned rules, with the officer in the loop
@@ -117,7 +117,8 @@ brew install tesseract                     # optional: OCR for scanned pages
 ```bash
 .venv/bin/python -m dpr.pipeline --data data --no-llm      # deterministic run, about 1 minute
 .venv/bin/python -m dpr.pipeline --data data               # adds AI facts, rule learning (needs keys)
-.venv/bin/streamlit run app/Home.py                        # Findings, Evidence, Rules, Export
+.venv/bin/python -m dpr.api                                # JSON API on 127.0.0.1:8787
+(cd web && npm install && npm run dev)                     # UI on http://localhost:3000
 ```
 
 Data goes in `data/<Category>/<Category>/<files>`; code PDFs may be dropped in `data/_codes/`.
@@ -171,7 +172,8 @@ dpr/
   llm/         provider client, cache, rate limits, JSON guard
   export/      XLSX, HTML, PDF
   eval/        error injector, scoring, synthetic projects
-app/           Streamlit UI
+web/           Next.js review UI (Overview, Findings, Evidence, Rules, Export)
+dpr/api.py     local JSON API the UI talks to (stdlib only)
 config/        constants, severity policy
 docs/          concept note, technical docs, accuracy, generalisation test, sample outputs
 tests/         unit and integration tests

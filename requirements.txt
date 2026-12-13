@@ -7,5 +7,4 @@ pydantic>=2
 requests
 python-dotenv
 pytesseract
-streamlit
 pytest

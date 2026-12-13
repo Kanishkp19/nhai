@@ -3,7 +3,7 @@
 | Required item (from the public notice) | Where it is |
 |---|---|
 | 1. Concept note: solution, method, stack, intended use | `docs/concept_note.md` |
-| 2. Demonstration of the working prototype (technical schedule validation and cross-document checks) | `streamlit run app/Home.py`; script in `docs/demo_script.md` |
+| 2. Demonstration of the working prototype (technical schedule validation and cross-document checks) | `python -m dpr.api` + `cd web && npm run dev`; script in `docs/demo_script.md` |
 | 3. Sample outputs with source references and evidence | `docs/sample_outputs/` (synthetic project NH-48B: XLSX, HTML, PDF). Outputs on the NHAI sample data can be regenerated from the Export page; they contain confidential material, so send them to NHAI only |
 | 4. Technical documentation: architecture, validation logic, accuracy, limitations, further development | `docs/technical.md`, `docs/accuracy_summary.md`, `docs/generalisation_test.md` |
 | 5. Source code with documentation | this repository, `README.md` |
