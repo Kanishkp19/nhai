@@ -1,0 +1,5 @@
+# Optional AI layers. The tool runs without them; each one adds checks when installed.
+langextract    # sentence-level counts and project extent, with exact quotes (needs a Gemini key)
+dspy           # maps table column names to rule parameters (REQ-TABLE)
+certifi
+docling        # table fallback for borderless or scanned tables; enable with DPR_DOCLING=1

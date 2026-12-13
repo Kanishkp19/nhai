@@ -1,0 +1,50 @@
+[
+ {
+  "id": "H1",
+  "what": "Stated length (km) differs from To-From",
+  "check": "CONT-LEN",
+  "needle": "58+"
+ },
+ {
+  "id": "H2",
+  "what": "Cross section rows overlap by 150 m",
+  "check": "CONT-OVERLAP",
+  "needle": "65+"
+ },
+ {
+  "id": "H3",
+  "what": "BOQ amount differs from qty x rate (WMM)",
+  "check": "ARITH",
+  "needle": "WMM"
+ },
+ {
+  "id": "H4",
+  "what": "Project end 76+200 vs 76+500 (24.2 vs 24.5 Kms.)",
+  "check": "ID-LENGTH|CH-EXTENT",
+  "needle": "76+"
+ },
+ {
+  "id": "H5",
+  "what": "Foreign NH 48 (spaced) on page 2",
+  "check": "ID-NH",
+  "needle": "NH-48"
+ },
+ {
+  "id": "H6",
+  "what": "Minor bridges twelve (words) vs 11 (table)",
+  "check": "XDOC",
+  "needle": "inor bridge"
+ },
+ {
+  "id": "H7",
+  "what": "Paved shoulder 1.5 m vs 'not less than 2.5 m'",
+  "check": "REQ",
+  "needle": "1.5"
+ },
+ {
+  "id": "H8",
+  "what": "HIP 2 radius 150 m at 80 kmph (min 240)",
+  "check": "CURVE|REQ",
+  "needle": "150"
+ }
+]

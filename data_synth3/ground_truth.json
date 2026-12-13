@@ -1,0 +1,62 @@
+[
+ {
+  "id": "G1",
+  "what": "TCS gap of 200 m",
+  "check": "CONT-GAP",
+  "needle": "200"
+ },
+ {
+  "id": "G2",
+  "what": "TCS stated distance differs from To-From",
+  "check": "CONT-LEN",
+  "needle": "24+"
+ },
+ {
+  "id": "G3",
+  "what": "Estimate amount differs from qty x rate",
+  "check": "ARITH",
+  "needle": "Granular"
+ },
+ {
+  "id": "G4",
+  "what": "Estimate total differs from the sum",
+  "check": "ARITH",
+  "needle": "Total"
+ },
+ {
+  "id": "G5",
+  "what": "Foreign NH-52 on page 3",
+  "check": "ID-NH",
+  "needle": "NH-52"
+ },
+ {
+  "id": "G6",
+  "what": "End chainage 41+600 vs 41+200 / 26.4 vs 26.0 km",
+  "check": "ID-LENGTH|CH-EXTENT",
+  "needle": "41+"
+ },
+ {
+  "id": "G7",
+  "what": "Minor bridges eleven (words) vs 10 (table)",
+  "check": "XDOC",
+  "needle": "inor bridge"
+ },
+ {
+  "id": "G8",
+  "what": "Curve 2 radius 200 m at 100 kmph (min 360)",
+  "check": "CURVE|REQ",
+  "needle": "200"
+ },
+ {
+  "id": "G9",
+  "what": "Design speed 80 kmph stated vs rule 100",
+  "check": "REQ",
+  "needle": "80"
+ },
+ {
+  "id": "G10",
+  "what": "Two IRC SP numbers bound to the Manual",
+  "check": "REQ-CODE-REF",
+  "needle": "SP"
+ }
+]

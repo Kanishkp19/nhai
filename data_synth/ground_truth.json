@@ -1,0 +1,74 @@
+[
+ {
+  "id": "E1",
+  "what": "TCS stated length differs from To-From (row 8)",
+  "check": "CONT-LEN",
+  "needle": "17+600"
+ },
+ {
+  "id": "E2",
+  "what": "TCS gap of 100 m (row 11)",
+  "check": "CONT-GAP",
+  "needle": "19+"
+ },
+ {
+  "id": "E3",
+  "what": "Estimate amount differs from qty x rate (GSB)",
+  "check": "ARITH",
+  "needle": "GSB"
+ },
+ {
+  "id": "E4",
+  "what": "Estimate total differs from sum of rows",
+  "check": "ARITH",
+  "needle": "Total"
+ },
+ {
+  "id": "E5",
+  "what": "End chainage / length 36+050 / 24.050 vs 36+000 / 24.000",
+  "check": "ID-LENGTH",
+  "needle": "24.050"
+ },
+ {
+  "id": "E6",
+  "what": "Foreign project title NH-418 on slide 1",
+  "check": "ID-NH",
+  "needle": "NH-418"
+ },
+ {
+  "id": "E7",
+  "what": "SP:73 cited against SP:84",
+  "check": "REQ-CODE-REF",
+  "needle": "SP:73"
+ },
+ {
+  "id": "E8",
+  "what": "Curve radius 300 m at 100 km/h (rule 360 m)",
+  "check": "CURVE-SPEED|REQ-TABLE",
+  "needle": "300"
+ },
+ {
+  "id": "E9",
+  "what": "NH-322 on an inner page of the pavement report",
+  "check": "ID-NH",
+  "needle": "NH-322"
+ },
+ {
+  "id": "E10",
+  "what": "Minor bridge count 11 (DPR) vs 10 (Schedule A)",
+  "check": "XDOC",
+  "needle": "inor bridge"
+ },
+ {
+  "id": "E11",
+  "what": "Service road width 285 vs 7.0 m",
+  "check": "REQ|OUT",
+  "needle": "285"
+ },
+ {
+  "id": "E12",
+  "what": "Error cells #REF! in estimate",
+  "check": "ARITH-ERR",
+  "needle": "#REF!"
+ }
+]

@@ -1,0 +1,11 @@
+{"default": {"ID-NH": "Critical", "ID-SEGMENT": "Advisory", "ID-LENGTH": "Major", "CH-SYSTEMS": "Major",
+  "CH-EXTENT": "Minor", "CH-KML-STEP": "Advisory", "XDOC-VALUE": "Major", "XDOC-TCS-LEN": "Major",
+  "OUT-COL": "Minor", "ARITH-SUM": "Major", "ARITH-TOTAL": "Major", "ARITH-QxR": "Major", "ARITH-ERR": "Minor",
+  "ARITH-SPAN": "Minor", "COMP-EMPTY": "Minor", "COMP-REF": "Minor", "COMP-NUMBERING": "Minor",
+  "DUP-ITEM": "Minor", "REQ-CHECK": "Major", "REQ-STRETCH": "Major", "REQ-CODE-REF": "Major", "CURVE-SPEED": "Major", "CH-BASE": "Minor", "XDOC-COUNT": "Major",
+  "CONT-GAP": "Major", "CONT-OVERLAP": "Major", "CONT-LEN": "Minor", "CONT-TOTAL": "Major",
+  "CONT-MERGE": "Advisory"},
+ "fallback": "Minor",
+ "first_page_critical": ["ID-NH"], "non_first_page_severity": "Major",
+ "escalate": [{"if": "magnitude_rel>0.05", "to": "Major"}, {"if": "amount_inr>1e7", "to": "Critical"}],
+ "cap": [{"if": "requirement_status in ['verified','unverified']", "max": "Advisory"}]}

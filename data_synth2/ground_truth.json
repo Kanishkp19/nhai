@@ -1,0 +1,56 @@
+[
+ {
+  "id": "F1",
+  "what": "TCS rows overlap by 100 m",
+  "check": "CONT",
+  "needle": "20+"
+ },
+ {
+  "id": "F2",
+  "what": "TCS stated length differs from To-From",
+  "check": "CONT-LEN",
+  "needle": "14+000"
+ },
+ {
+  "id": "F3",
+  "what": "BOQ amount differs from qty x rate",
+  "check": "ARITH",
+  "needle": "Wet mix"
+ },
+ {
+  "id": "F4",
+  "what": "BOQ total differs from the sum",
+  "check": "ARITH",
+  "needle": "Grand Total"
+ },
+ {
+  "id": "F5",
+  "what": "Foreign NH-205 on page 3 of the DPR",
+  "check": "ID-NH",
+  "needle": "NH-205"
+ },
+ {
+  "id": "F6",
+  "what": "Project end 41+500 vs 41+800 and 33.000 vs 33.300 km",
+  "check": "ID-LENGTH|CH-EXTENT",
+  "needle": "41+"
+ },
+ {
+  "id": "F7",
+  "what": "Minor bridges 12 (text) vs 13 (Schedule A)",
+  "check": "XDOC",
+  "needle": "inor bridge"
+ },
+ {
+  "id": "F8",
+  "what": "Curve C2 radius 250 m at 100 km/h (min 360)",
+  "check": "CURVE|REQ",
+  "needle": "250"
+ },
+ {
+  "id": "F9",
+  "what": "VUP clearance 4.8 m vs required 5.5 m",
+  "check": "REQ",
+  "needle": "4.8"
+ }
+]

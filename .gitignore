@@ -1,0 +1,15 @@
+.env
+.cache/
+data/
+source/
+out/
+*.sqlite
+__pycache__/
+.venv/
+.DS_Store
+.pytest_cache/
+
+# internal working notes (reference the confidential sample)
+PLAN.md
+NEXT_PLAN.md
+PROGRESS.md
