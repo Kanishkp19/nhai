@@ -47,7 +47,10 @@ def _length_col_by_values(t: TableRecord, ch_cols: list[int]) -> tuple[int | Non
         return None, 1.0
     spans = []
     for r in t.rows:
-        a, b = _cell_ch(r[ch_cols[0]], t.header[ch_cols[0]]), _cell_ch(r[ch_cols[1]], t.header[ch_cols[1]])
+        if len(r) <= max(ch_cols[:2]):  # ragged row from a PDF table: no span
+            spans.append(None)
+            continue
+        a, b = (_cell_ch(r[j], t.header[j] if j < len(t.header) else "") for j in ch_cols[:2])
         spans.append(abs(b.metres - a.metres) if a and b else None)
     for j in range(len(t.rows[0])):
         if j in ch_cols:
